@@ -1,12 +1,28 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function Login() {
   const router = useRouter();
+useEffect(() => {
+  const checkSession = async () => {
+    try {
+      const response = await fetch("/api/session");
+
+      if (response.ok) {
+        router.replace("/");
+      }
+    } catch (error) {
+      console.error("Session check failed:", error);
+    }
+  };
+
+  checkSession();
+}, [router]);
+
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
