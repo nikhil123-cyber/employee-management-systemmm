@@ -1,12 +1,14 @@
 import pool from "../../../lib/db";
 import bcrypt from "bcryptjs";
 import { createSession } from "../../../lib/session";
+import { getIp, isLimited, recordFailure, clearFailures } from "../../../lib/ratelimit";
 
 export async function POST(request) {
   try {
     const body = await request.json();
 
-    const { email, password, rememberMe } = body;
+    const { password, rememberMe } = body;
+const email = body.email?.trim().toLowerCase();
 
 
         if (!email || !password) {
@@ -16,12 +18,22 @@ export async function POST(request) {
       );
     }
 
+    const ip = getIp(request);
+
+if (await isLimited(email, ip)) {
+  return Response.json(
+    { message: "Too many attempts. Try again in 15 minutes." },
+    { status: 429 }
+  );
+}
+
         const [users] = await pool.execute(
       "SELECT id, name, email, password , role FROM users WHERE email = ?",
       [email]
     );
 
         if (users.length === 0) {
+            await recordFailure(email, ip);
       return Response.json(
         { message: "Invalid email or password" },
         { status: 401 }
@@ -36,11 +48,13 @@ export async function POST(request) {
     );
 
         if (!passwordMatch) {
+            await recordFailure(email, ip);
       return Response.json(
         { message: "Invalid email or password" },
         { status: 401 }
       );
     }
+    await clearFailures(email);
       await createSession(user.id,user.role, rememberMe);
         return Response.json({
       message: "Login successful!",
