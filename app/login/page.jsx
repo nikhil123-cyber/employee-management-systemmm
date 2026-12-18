@@ -7,6 +7,7 @@ import Link from "next/link";
 
 export default function Login() {
   const router = useRouter();
+  
 useEffect(() => {
   const checkSession = async () => {
     try {
