@@ -12,7 +12,7 @@ async function handleLogout() {
 }
 
   return (
-    <nav className="bg-blue-700 text-white p-4 shadow-md">
+    <nav className="bg-blue-700 text-white p-4 shadow-md flex items center justify-between">
       <h2 className="text-xl font-bold ">Employee Management System</h2>
 
       <button
