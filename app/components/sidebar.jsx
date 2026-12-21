@@ -5,10 +5,10 @@ export default function Sidebar(){
    
     <ul className="space-y-5">
 
-        <li className="hover:text-blue-300 cursor-pointer">Dashboard</li>
-        <li className="hover:text-blue-300 cursor-pointer">Employee</li>
-        <li className="hover:text-blue-300 cursor-pointer">Add Employee</li>
-        <li className="hover:text-blue-300 cursor-pointer">Settings</li>
+        <li className="hover:text-blue-300 cursor-pointer">Dashboard📖</li>
+        <li className="hover:text-blue-300 cursor-pointer">Employee👤</li>
+        <li className="hover:text-blue-300 cursor-pointer">Add Employee 🆕🧑‍💼</li>
+        <li className="hover:text-blue-300 cursor-pointer">Settings⚙️</li>
     </ul>
    </aside>
 )}
