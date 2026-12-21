@@ -88,7 +88,7 @@ const filteredEmployees = employees.filter((employee) =>
       <Navbar />
 
       <div className="flex min-h-screen">
-        <div className="hidden md:block w-64 shrink-0 bg-gray-200 p-5">
+        <div className="hidden md:block w-64 shrink-0">
           <Sidebar />
         </div>
 
