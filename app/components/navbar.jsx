@@ -17,7 +17,7 @@ async function handleLogout() {
 
       <button
   onClick={handleLogout}
-  className="bg-red-500 px-4 py-2 rounded-lg mt-2 hover:bg-amber-300 cursor-pointer"
+  className="bg-red-500 px-4 py-2 rounded-lg mt-2 hover:bg-amber-300 cursor-pointer ml-auto"
 >
   Logout
 </button>
