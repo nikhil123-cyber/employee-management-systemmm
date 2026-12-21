@@ -88,11 +88,11 @@ const filteredEmployees = employees.filter((employee) =>
       <Navbar />
 
       <div className="flex min-h-screen">
-        <div className="w-64 bg-gray-200 p-5">
+        <div className="hidden md:block w-64 shrink-0 bg-gray-200 p-5">
           <Sidebar />
         </div>
 
-        <main className="flex-1 p-6 md:p-8 bg-gray-50">
+        <main className="min-w-0 flex-1 p-4 md:p-8 bg-gray-50">
           <div className="bg-white p-6 rounded-xl shadow-md mb-8">
             
             {(role === "Admin" || role === "HR") && (
@@ -348,7 +348,7 @@ setEditingId("");
           </h2>
           <div className="bg-white p-6 rounded-xl shadow-md mt-8">
             <div className="overflow-x-auto">
-          <table className="w-full border-collapse border border-gray-300">
+          <table className="w-full min-w-160 border-collapse border border-gray-300">
   <thead className="bg-gray-200">
     <tr>
       <th className="border border-gray-300 p-3 text-left font-semibold">Name</th>
