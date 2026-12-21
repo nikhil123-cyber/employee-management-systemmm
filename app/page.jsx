@@ -76,9 +76,13 @@ const [search, setSearch] = useState("");
 const [editingId, setEditingId] = useState("");
 const [newDepartment, setNewDepartment] = useState("");
 const [showNewDepartment, setShowNewDepartment] = useState(false);
+const [view, setView] = useState("dashboard");
+  const [filterDepartment, setFilterDepartment] = useState("");
 
-const filteredEmployees = employees.filter((employee) =>
-  employee.name.toLowerCase().includes(search.toLowerCase())
+const filteredEmployees = employees.filter(
+  (employee) =>
+    employee.name.toLowerCase().includes(search.toLowerCase()) &&
+    (filterDepartment === "" || employee.department === filterDepartment)
 );
 
 
@@ -89,10 +93,26 @@ const filteredEmployees = employees.filter((employee) =>
 
       <div className="flex min-h-screen">
         <div className="hidden md:block w-64 shrink-0">
-          <Sidebar />
+          <Sidebar active={view} onSelect={setView} />
         </div>
 
         <main className="min-w-0 flex-1 p-4 md:p-8 bg-gray-50">
+          <div className="md:hidden flex gap-2 mb-4">
+  <button
+    onClick={() => setView("dashboard")}
+    className={`flex-1 rounded-lg p-2 ${view === "dashboard" ? "bg-blue-600 text-white" : "bg-white border"}`}
+  >
+    Dashboard
+  </button>
+  <button
+    onClick={() => setView("employees")}
+    className={`flex-1 rounded-lg p-2 ${view === "employees" ? "bg-blue-600 text-white" : "bg-white border"}`}
+  >
+    Employees
+  </button>
+</div>
+
+          {view === "employees" && (
           <div className="bg-white p-6 rounded-xl shadow-md mb-8">
             
             {(role === "Admin" || role === "HR") && (
@@ -309,7 +329,11 @@ setEditingId("");
 
   
           </div>
+)}
+{view === "dashboard" && (
+<>
           <h1 className="text-3xl font-bold text-slate-800 mb-2">
+            
             Welcome to Management System
           </h1>
             <p className="text-gray-500 mb-6">Manage employees easily.</p>
@@ -342,10 +366,25 @@ setEditingId("");
           </div>
           ))}
           </div>
-
+          </>
+)}
+{view === "employees" && (
+<>
           <h2 className="text-xl font-bold mt-8 mb-5">
             Employee list
           </h2>
+          <select
+  value={filterDepartment}
+  onChange={(e) => setFilterDepartment(e.target.value)}
+  className="border border-gray-300 p-2 rounded-lg mb-4 w-full sm:w-auto bg-white text-gray-700"
+>
+  <option value="">All Departments</option>
+  {departments.map((dept) => (
+    <option key={dept} value={dept}>
+      {dept}
+    </option>
+  ))}
+</select>
           <div className="bg-white p-6 rounded-xl shadow-md mt-8">
             <div className="overflow-x-auto">
           <table className="w-full min-w-160 border-collapse border border-gray-300">
@@ -443,6 +482,8 @@ setEditingId("");
 </table>
 </div>
 </div>
+</>
+)}
         
         </main>
       </div>
