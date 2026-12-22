@@ -20,6 +20,7 @@ useEffect(() => {
       }
       const data = await response.json();
       setRole(data.role);
+      setCheckingSession(false);   
       
     } catch (error) {
       router.replace("/login");
@@ -77,13 +78,21 @@ const [editingId, setEditingId] = useState("");
 const [newDepartment, setNewDepartment] = useState("");
 const [showNewDepartment, setShowNewDepartment] = useState(false);
 const [view, setView] = useState("dashboard");
-  const [filterDepartment, setFilterDepartment] = useState("");
+const [filterDepartment, setFilterDepartment] = useState("");
+const [checkingSession, setCheckingSession] = useState(true);
 
 const filteredEmployees = employees.filter(
   (employee) =>
     employee.name.toLowerCase().includes(search.toLowerCase()) &&
     (filterDepartment === "" || employee.department === filterDepartment)
 );
+if (checkingSession) {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <p className="text-gray-500">Loading...</p>
+    </div>
+  );
+}
 
 
 
