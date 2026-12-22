@@ -16,6 +16,7 @@ useEffect(() => {
       if (response.ok) {
         router.replace("/");
       }
+      setCheckingSession(false);
     } catch (error) {
       console.error("Session check failed:", error);
     }
@@ -29,6 +30,7 @@ useEffect(() => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [keepLoggedIn, setKeepLoggedIn] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true); 
 
   function setLoginCookie() {
     if (keepLoggedIn) {
@@ -67,6 +69,13 @@ localStorage.setItem("loggedInUser", data.user.name);
   
 
 router.replace("/");
+  }
+   if (checkingSession) {                  
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-amber-200">
+        <p className="text-slate-600">Loading...</p>
+      </div>
+    );
   }
 
   return (
